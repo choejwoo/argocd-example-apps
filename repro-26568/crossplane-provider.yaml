@@ -1,17 +1,19 @@
+---
+# CRD: Action (actions.auth0.crossplane.io)
 apiVersion: apiextensions.k8s.io/v1
 kind: CustomResourceDefinition
 metadata:
-  name: providers.pkg.crossplane.io
+  name: actions.actions.auth0.crossplane.io
 spec:
-  group: pkg.crossplane.io
+  group: actions.auth0.crossplane.io
   names:
-    kind: Provider
-    listKind: ProviderList
-    plural: providers
-    singular: provider
+    kind: Action
+    listKind: ActionList
+    plural: actions
+    singular: action
   scope: Cluster
   versions:
-    - name: v1
+    - name: v1alpha1
       served: true
       storage: true
       schema:
@@ -21,12 +23,83 @@ spec:
             spec:
               type: object
               properties:
-                package:
-                  type: string
+                forProvider:
+                  type: object
 ---
-apiVersion: pkg.crossplane.io/v1
-kind: Provider
+# CRD: ClientGrant (clientgrants.auth0.crossplane.io)
+apiVersion: apiextensions.k8s.io/v1
+kind: CustomResourceDefinition
 metadata:
-  name: repro-provider-26568
+  name: clientgrants.clientgrants.auth0.crossplane.io
 spec:
-  package: xpkg.upbound.io/upbound/provider-aws-s3:v1.14.6
+  group: clientgrants.auth0.crossplane.io
+  names:
+    kind: ClientGrant
+    listKind: ClientGrantList
+    plural: clientgrants
+    singular: clientgrant
+  scope: Cluster
+  versions:
+    - name: v1alpha1
+      served: true
+      storage: true
+      schema:
+        openAPIV3Schema:
+          type: object
+          properties:
+            spec:
+              type: object
+              properties:
+                forProvider:
+                  type: object
+---
+# CRD: ProviderConfig (providerconfigs.aws.crossplane.io)
+apiVersion: apiextensions.k8s.io/v1
+kind: CustomResourceDefinition
+metadata:
+  name: providerconfigs.aws.crossplane.io
+spec:
+  group: aws.crossplane.io
+  names:
+    kind: ProviderConfig
+    listKind: ProviderConfigList
+    plural: providerconfigs
+    singular: providerconfig
+  scope: Cluster
+  versions:
+    - name: v1beta1
+      served: true
+      storage: true
+      schema:
+        openAPIV3Schema:
+          type: object
+          properties:
+            spec:
+              type: object
+              properties:
+                credentials:
+                  type: object
+---
+# Resource: Action instance
+apiVersion: actions.auth0.crossplane.io/v1alpha1
+kind: Action
+metadata:
+  name: repro-action-26568
+spec:
+  forProvider: {}
+---
+# Resource: ClientGrant instance
+apiVersion: clientgrants.auth0.crossplane.io/v1alpha1
+kind: ClientGrant
+metadata:
+  name: repro-clientgrant-26568
+spec:
+  forProvider: {}
+---
+# Resource: ProviderConfig instance
+apiVersion: aws.crossplane.io/v1beta1
+kind: ProviderConfig
+metadata:
+  name: repro-providerconfig-26568
+spec:
+  credentials: {}
