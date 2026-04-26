@@ -1,7 +1,7 @@
 apiVersion: argoproj.io/v1alpha1
 kind: Application
 metadata:
-  name: this-application-name-is-deliberately-seventy-characters-long-12345678
+  name: short-name-with-delete-hook
   namespace: argocd
   finalizers:
     - resources-finalizer.argocd.argoproj.io
