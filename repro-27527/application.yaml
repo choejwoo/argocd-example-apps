@@ -10,7 +10,7 @@ spec:
   source:
     repoURL: https://github.com/choejwoo/argocd-example-apps.git
     targetRevision: HEAD
-    path: manifests
+    path: repro-27527
   destination:
     server: https://kubernetes.default.svc
     namespace: default
