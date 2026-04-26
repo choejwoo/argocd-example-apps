@@ -1,0 +1,16 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: repro-27527-both-postdelete-job
+  annotations:
+    argocd.argoproj.io/hook: PostDelete
+    argocd.argoproj.io/hook-delete-policy: HookSucceeded
+spec:
+  template:
+    spec:
+      containers:
+        - name: cleanup
+          image: busybox:1.36
+          command: ["sh", "-c", "echo 'running post-delete cleanup (both-hooks)'"]
+      restartPolicy: Never
+  backoffLimit: 0
