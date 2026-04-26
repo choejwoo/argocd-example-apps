@@ -1,0 +1,16 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: cleanup-hook
+  annotations:
+    argocd.argoproj.io/hook: PreDelete
+    argocd.argoproj.io/hook-delete-policy: HookSucceeded
+spec:
+  template:
+    spec:
+      containers:
+        - name: cleanup
+          image: busybox:1.36
+          command: ["sh", "-c", "echo 'running pre-delete cleanup'"]
+      restartPolicy: Never
+  backoffLimit: 0
